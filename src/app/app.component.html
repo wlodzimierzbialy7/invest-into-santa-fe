@@ -1,0 +1,137 @@
+<div class="main-container">
+  
+  <div class="sidebar">
+    <div class="logo-container">
+      <div class="logo">
+        <h2>GOLD <span style="color: white">TRADER</span></h2>
+      </div>
+      <button class="music-btn" (click)="toggleMusic()" [class.playing]="!isMusicMuted">
+        {{ isMusicMuted ? '🔇' : '🎵' }}
+      </button>
+    </div>
+    
+    <div class="asset-list">
+      <div 
+        *ngFor="let asset of assets" 
+        class="asset-item" 
+        [class.active]="selectedAsset?.id === asset.id"
+        (click)="selectAsset(asset)">
+        
+        <div class="asset-info">
+          <span class="asset-name">{{ asset.name }}</span>
+          <span class="asset-owned" *ngIf="asset.owned > 0">{{ asset.owned }} szt.</span>
+        </div>
+        
+        <div class="asset-price" 
+             [class.text-green]="asset.price > asset.prevPrice"
+             [class.text-red]="asset.price < asset.prevPrice">
+          {{ asset.price | number:'1.2-2' }} PLN
+        </div>
+      </div>
+    </div>
+
+    <div class="bank-panel" *ngIf="marketService.hasLoan">
+      <h4>ZADŁUŻENIE</h4>
+      <div class="debt-value text-red">
+        -{{ marketService.debt | number:'1.0-0' }} PLN
+      </div>
+      <div class="debt-info">Odsetki rosną!</div>
+      <button class="btn-pay" 
+              (click)="payDebt()"
+              [disabled]="marketService.cash < marketService.debt">
+        SPŁAĆ DŁUG
+      </button>
+    </div>
+
+    <div class="bank-panel" *ngIf="!marketService.hasLoan">
+      <h4>BANK</h4>
+      <div class="debt-info">Potrzebujesz gotówki?</div>
+      <button class="btn-loan" (click)="takeLoan()">
+        WEŹ 5000 PLN
+      </button>
+    </div>
+
+    <div class="shop-panel">
+      <h4>KOPARKI KRYPTO</h4>
+      <div class="miner-info">
+        Posiadasz: <span>{{ marketService.miners }}</span>
+      </div>
+      <div class="miner-income">
+        Zysk: +{{ marketService.miners * marketService.minerIncome }} PLN/s
+      </div>
+      <button class="btn-miner" 
+              (click)="buyMiner()" 
+              [disabled]="marketService.cash < marketService.minerCost">
+        KUP KOPARKĘ ({{ marketService.minerCost }} PLN)
+      </button>
+    </div>
+
+  </div>
+
+  <div class="dashboard">
+    
+    <div class="stats-bar">
+      <div class="stat-box">
+        <label>GOTÓWKA</label>
+        <div class="value">{{ marketService.cash | number:'1.2-2' }} PLN</div>
+      </div>
+      <div class="stat-box">
+        <label>WARTOŚĆ NETTO</label>
+        <div class="value">{{ marketService.getTotalValue() | number:'1.2-2' }} PLN</div>
+      </div>
+      <div class="stat-box goal-box">
+        <label>CEL (HYUNDAI)</label>
+        <div class="progress-bar">
+          <div class="fill" [style.width.%]="(marketService.getTotalValue() / marketService.GOAL) * 100"></div>
+        </div>
+        <div class="percent">{{ (marketService.getTotalValue() / marketService.GOAL) * 100 | number:'1.0-1' }}%</div>
+      </div>
+    </div>
+
+    <div class="chart-container" *ngIf="selectedAsset">
+      <div class="chart-header">
+        <h3>{{ selectedAsset.name }}</h3>
+        <span class="current-price"
+              [class.text-green]="selectedAsset.price > selectedAsset.prevPrice"
+              [class.text-red]="selectedAsset.price < selectedAsset.prevPrice">
+          {{ selectedAsset.price | number:'1.2-2' }} PLN
+        </span>
+      </div>
+      
+      <div class="chart-wrapper">
+        <canvas baseChart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [type]="'line'">
+        </canvas>
+      </div>
+
+      <div class="controls">
+        <div class="info">
+          Masz: <strong>{{ selectedAsset.owned }}</strong> akcji
+        </div>
+        <div class="buttons">
+          <button class="btn-sell" (click)="sell()" [disabled]="selectedAsset.owned === 0">SPRZEDAJ</button>
+          <button class="btn-buy" (click)="buy()" [disabled]="marketService.cash < selectedAsset.price">KUP</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<div class="win-modal-backdrop" *ngIf="showWinModal">
+    <div class="win-modal">
+      <h1>GRATULACJE!</h1>
+      <p>Osiągnąłeś cel 100,000 PLN.</p>
+      
+      <div class="car-image-container">
+        <img src="assets/santaFE.avif" alt="Hyundai Santa Fe">
+      </div>
+      
+      <p class="sub-text">Twój nowy Hyundai Santa Fe już na Ciebie czeka!</p>
+      
+      <button class="btn-win" (click)="driveCar()">ODPAL TĄ BESTIE!!!</button>
+    </div>
+  </div>
+
+</div>

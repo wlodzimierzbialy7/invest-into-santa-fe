@@ -1,0 +1,8 @@
+/* src/styles.css */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #121212; /* Ciemne tło dla całej przeglądarki */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

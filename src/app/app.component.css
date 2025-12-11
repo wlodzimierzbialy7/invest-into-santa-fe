@@ -1,0 +1,178 @@
+:host {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: white;
+  display: block;
+  height: 100vh;
+  background-color: #121212;
+}
+
+.main-container {
+  display: flex;
+  height: 100vh;
+}
+
+.text-green { color: #00ff00 !important; text-shadow: 0 0 5px rgba(0, 255, 0, 0.3); }
+.text-red { color: #ff3333 !important; text-shadow: 0 0 5px rgba(255, 51, 51, 0.3); }
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: 320px;
+  background-color: #000000;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+  padding-right: 10px;
+}
+
+.logo { padding: 20px; color: #D4AF37; letter-spacing: 2px; }
+
+.music-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #888;
+  font-size: 1.2em;
+  padding: 5px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.music-btn:hover, .music-btn.playing { border-color: #D4AF37; color: #D4AF37; }
+
+.asset-list { overflow-y: auto; flex: 1; }
+
+.asset-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.asset-item:hover { background-color: #1a1a1a; }
+.asset-item.active {
+  background: linear-gradient(90deg, rgba(212,175,55,0.2) 0%, rgba(0,0,0,0) 100%);
+  border-left: 4px solid #D4AF37;
+}
+
+.asset-name { display: block; font-weight: bold; color: #e0e0e0; }
+.asset-owned { font-size: 0.8em; color: #888; }
+.asset-price { color: #D4AF37; font-family: monospace; font-size: 1.1em; font-weight: bold; }
+
+/* --- SKLEP I BANK --- */
+.shop-panel, .bank-panel {
+  padding: 20px;
+  background: #0f0f0f;
+  border-top: 1px solid #333;
+}
+.bank-panel { border-bottom: 1px solid #333; }
+.shop-panel h4, .bank-panel h4 { margin: 0 0 10px 0; color: #888; font-size: 0.9em; text-transform: uppercase; }
+.miner-info, .miner-income, .debt-info { font-size: 0.9em; color: #ccc; margin-bottom: 5px; }
+.debt-value { font-size: 1.2em; font-weight: bold; margin-bottom: 5px; }
+
+.btn-miner, .btn-loan, .btn-pay {
+  width: 100%; padding: 10px; margin-top: 10px; background: #222;
+  border: 1px solid #444; color: white; cursor: pointer; font-size: 0.8em; border-radius: 4px;
+}
+.btn-miner:hover:not(:disabled) { background: #333; border-color: #D4AF37; }
+.btn-loan:hover { background: #004400; border-color: #00ff00; }
+.btn-pay:hover:not(:disabled) { background: #440000; border-color: #ff0000; }
+
+/* --- DASHBOARD --- */
+.dashboard { flex: 1; display: flex; flex-direction: column; background: #121212; }
+.stats-bar {
+  display: flex; gap: 20px; padding: 20px;
+  background-color: #1a1a1a; border-bottom: 1px solid #333;
+}
+.stat-box {
+  flex: 1; background: #000; padding: 15px; border-radius: 8px; border: 1px solid #333;
+}
+.stat-box label { color: #888; font-size: 0.8em; display: block; margin-bottom: 5px; }
+.stat-box .value { font-size: 1.5em; color: #fff; }
+
+.goal-box .progress-bar { height: 6px; background: #333; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.goal-box .fill { height: 100%; background: #D4AF37; transition: width 0.5s; }
+.goal-box .percent { font-size: 0.8em; text-align: right; margin-top: 2px; color: #D4AF37; }
+
+.chart-container { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+.chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.chart-header h3 { margin: 0; font-size: 2em; color: #D4AF37; }
+.current-price { font-size: 2em; font-weight: bold; }
+
+.chart-wrapper {
+  flex: 1; background: #080808; border: 1px solid #333;
+  border-radius: 10px; padding: 10px; position: relative; min-height: 300px;
+}
+.controls {
+  margin-top: 20px; display: flex; justify-content: space-between; align-items: center;
+  background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333;
+}
+.buttons { display: flex; gap: 15px; }
+button {
+  padding: 15px 40px; border: none; border-radius: 5px;
+  font-size: 1.1em; font-weight: bold; cursor: pointer; transition: transform 0.1s;
+}
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-buy { background: linear-gradient(45deg, #D4AF37, #F2D06B); color: #000; }
+.btn-sell { background: #333; color: #fff; border: 1px solid #555; }
+
+/* --- MODAL WYGRANEJ --- */
+.win-modal-backdrop {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.win-modal {
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+  max-width: 600px;
+  width: 90%;
+  animation: popIn 0.5s ease-out;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.win-modal h1 {
+  color: #D4AF37;
+  font-size: 3em;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.win-modal p { font-size: 1.2em; color: #ddd; }
+
+.car-image-container {
+  margin: 20px 0;
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.car-image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.btn-win {
+  background: #D4AF37; color: black;
+  font-size: 1.2em; padding: 15px 50px; margin-top: 20px;
+}
+.btn-win:hover { background: #fff; }
