@@ -31,7 +31,7 @@ export class MarketService {
   private _assets = new BehaviorSubject<Asset[]>([]);
   assets$ = this._assets.asObservable();
   
-  // SYGNAŁ WYGRANEJ (Zamiast alertu)
+  
   gameWon$ = new Subject<void>();
   
   dayCounter = 0;
@@ -153,7 +153,7 @@ export class MarketService {
   private checkWinCondition() {
     if (!this.gameWon && this.getTotalValue() >= this.GOAL && this.debt === 0) {
       this.gameWon = true;
-      // Tu wysyłamy sygnał do komponentu zamiast alertu!
+      
       this.gameWon$.next(); 
     }
   }
