@@ -23,7 +23,7 @@ export class AppComponent implements OnInit {
   isMusicMuted = true;
   private musicPlayer = new Audio();
   private sfxPlayer = new Audio();
-  private carPlayer = new Audio(); // NOWOŚĆ: Odtwarzacz dla auta
+  private carPlayer = new Audio(); 
   
   private playlist = [
     'assets/sounds/sweden.mp3',
@@ -70,7 +70,7 @@ export class AppComponent implements OnInit {
     this.sfxPlayer.src = 'assets/sounds/cash.mp3';
     this.sfxPlayer.volume = 1.0;
 
-    // NOWOŚĆ: Konfiguracja dźwięku auta
+    
     this.carPlayer.src = 'assets/sounds/santaFE.mp3';
     this.carPlayer.volume = 1.0;
   }
@@ -121,13 +121,13 @@ export class AppComponent implements OnInit {
     }());
   }
 
-  // NOWOŚĆ: Funkcja do odpalania auta
+  
   driveCar() {
-    // Odpalamy dźwięk niezależnie od wyciszenia muzyki (bo to nagroda!)
+    
     this.carPlayer.currentTime = 0;
     this.carPlayer.play().catch(e => console.log(e));
     
-    // Zamykamy okienko
+    
     this.closeModal();
   }
 
